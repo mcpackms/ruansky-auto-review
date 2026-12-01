@@ -54,7 +54,7 @@
 
 #include "tui.h"
 #include "web_panel.h"
-#include "plugins/plugin_manager.h"
+#include "plugin_manager.h"
 #include "version.h"
 
 // ==================== 辅助函数 ====================

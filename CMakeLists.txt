@@ -42,6 +42,7 @@ set(HEADERS
     include/web_panel.h
     include/plugin_manager.h
     include/version.h
+    include/plugin_manager.h
 )
 
 add_executable(auto_review ${SOURCES} ${HEADERS})
