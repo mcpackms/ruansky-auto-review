@@ -1,66 +1,72 @@
 # High_bot 开源版配置文件
-# true为开启，false为关闭，-1代表不启用，制表符大小8格观看效果最佳
+# 布尔值：true=开启，false=关闭；-1=不启用
 # ================ 全局配置区 ===============
-SIGN_CONST = "P.8CGq@Wr~Vs]!4!" 	#	请不要动这里，除非你知道你在干什么
-API_LEVEL = "36" 			#	请不要动这里，除非你知道你在干什么
-LIMIT = "50" 				#	一次最大审核数
-BASE_URL = "https://rtkapi2.ruansky.net" # 请不要动这里，除非你知道你在干什么
-CHANNEL = "rtk" 			#	请不要动这里，除非你知道你在干什么
-USER_AGENT = "High_bot 1.0.0" 	#	可随意修改，但不能太长
-VERSION = "8740" 			#	请不要动这里，除非你知道你在干什么
-PHONE_MODEL = "High_bot" 		#	可随意修改，但不要太长
-REQUEST_DELAY_MS = 10 		#	间隔时间，建议5-20（单位ms）
-OS_INFO = "High_bot" 			#	可随意修改，但不要太长
-PAGE = "1" 				#	请不要动这里，除非你知道你在干什么
-ENABLE_REGEX = true 			#	正则开关
-CHECK_INTERVAL_SECONDS = 50 	#	审核间隔，不能低于10（单位s）
-CONCURRENCY = 8 			#	并发数，根据cpu核心数量调整，建议为核心数*2
-MAX_UP_RESOURCE_COIN = 3 		#	全局最大up资源金币数
-THEME = "tokyo-night" 		#	tui主题，可选black,white,tokyo-night
+SIGN_CONST = "P.8CGq@Wr~Vs]!4!"          # 签名常量，请勿修改
+API_LEVEL = "36"                          # API 等级，请勿修改
+LIMIT = "50"                              # 单次最大审核数量
+BASE_URL = "https://rtkapi2.ruansky.net"  # API 基础地址，请勿修改
+CHANNEL = "rtk"                           # 渠道标识，请勿修改
+USER_AGENT = "High_bot 1.0.0"             # User-Agent，可修改但不宜过长
+VERSION = "8740"                          # 版本号，请勿修改
+PHONE_MODEL = "High_bot"                  # 设备型号，可修改但不宜过长
+REQUEST_DELAY_MS = 10                     # 请求间隔，单位 ms，建议 5-20
+OS_INFO = "High_bot"                      # 系统信息，可修改但不宜过长
+PAGE = "1"                                # 页码，请勿修改
+ENABLE_REGEX = true                       # 全局正则审核开关
+CHECK_INTERVAL_SECONDS = 50               # 审核轮询间隔，单位秒，不能低于 10
+CONCURRENCY = 8                           # 全局并发数，建议为 CPU 核心数 * 2
+MAX_UP_RESOURCE_COIN = 3                  # 全局默认最大 UP 资源金币数
+THEME = "tokyo-night"                     # TUI 主题：black、white、tokyo-night
 
 [TUI]
-ENABLED = true 			#	tui开关
+ENABLED = true                            # TUI 开关
 
 [WEB]
-ENABLED = true 			#	web开关
-PORT = 2356 			#	端口
-BIND = "127.0.0.1" 			#	ip地址
-ROOT = "./web" 			#	目录
+ENABLED = true                            # Web 控制台开关
+PORT = 2356                               # Web 端口
+BIND = "127.0.0.1"                        # Web 绑定地址
+ROOT = "./web"                            # Web 静态资源目录
 
+# ================ 机器人账号配置 ===============
+# 每个 [[TOKENS]] 表示一个机器人账号；
+# 其下方的 [[TOKENS.FAMILIES]] 表示该账号要审核的家族。
+# 如需多个机器人账号，请复制整个 [[TOKENS]] 块及其家族块。
+# 注意：不要重复写 [TOKENS]，多账号请使用 [[TOKENS]] 数组表。
 [[TOKENS]]
-ENABLE_BADWORDS = true 		#	违禁词开关
-ENABLE_REGEX = true 			#	正则开关
-UID = "" 				#	填入机器人的uid
-CONCURRENCY = 8 			#	并发数
-REQUEST_DELAY_MS = 25 		#	间隔（单位ms）
-TOKEN = ""
+ENABLE_BADWORDS = true                    # 违禁词审核开关
+ENABLE_REGEX = true                       # 正则审核开关
+UID = ""                                  # 必填：机器人 UID
+CONCURRENCY = 8                           # 该账号并发数
+REQUEST_DELAY_MS = 25                     # 该账号请求间隔，单位 ms
+TOKEN = ""                                # 必填：机器人 TOKEN
 
 [[TOKENS.FAMILIES]]
-FAMILY_ID = "" 			#	家族id（抓包获取）
-ENABLE_POST = true 			#	帖子审核开关
-ENABLE_COMMENT = true 		#	帖子回复审核开关
-ENABLE_JOIN = false 			#	加入审核开关
-MID = "" 				#	MID，抓包获取
-ENABLE_UP = true 			#	up评论审核开关
-ENABLE_UP_RESOURCE = false 	#	uo资源审核开关
-MAX_UP_RESOURCE_COIN = -1 		#	最大金币数
-MIN_LEVEL = -1 			#	最低加入等级
-# PLUGINS_DIR = ["./plugins/examples"] # 该家族只加载此目录下的插件，空=使用全局全部
+FAMILY_ID = ""                            # 必填：家族 ID，抓包获取
+ENABLE_POST = true                        # 帖子审核开关
+ENABLE_COMMENT = true                     # 帖子回复审核开关
+ENABLE_JOIN = false                       # 加入家族审核开关
+MID = ""                                  # 必填：MID，抓包获取
+ENABLE_UP = true                          # UP 评论审核开关
+ENABLE_UP_RESOURCE = false                # UP 资源审核开关
+MAX_UP_RESOURCE_COIN = -1                 # 最大金币数，-1 表示不启用
+MIN_LEVEL = -1                            # 最低加入等级，-1 表示不启用
+# PLUGINS_DIR = ["./plugins/examples"]    # 该家族专用插件目录；注释/留空表示使用全局插件
 
 [[TOKENS.FAMILIES]]
-MIN_LEVEL = -1
-ENABLE_UP = false
-MID = ""
-ENABLE_JOIN = false
-ENABLE_COMMENT = true
-ENABLE_POST = true
-ENABLE_UP_RESOURCE = false
-MAX_UP_RESOURCE_COIN = -1
-FAMILY_ID = ""
+MIN_LEVEL = -1                            # 最低加入等级，-1 表示不启用
+ENABLE_UP = false                         # UP 评论审核开关
+MID = ""                                  # 必填：MID，抓包获取
+ENABLE_JOIN = false                       # 加入家族审核开关
+ENABLE_COMMENT = true                     # 帖子回复审核开关
+ENABLE_POST = true                        # 帖子审核开关
+ENABLE_UP_RESOURCE = false                # UP 资源审核开关
+MAX_UP_RESOURCE_COIN = -1                 # 最大金币数，-1 表示不启用
+FAMILY_ID = ""                            # 必填：家族 ID，抓包获取
+# PLUGINS_DIR = ["./plugins/examples"]    # 该家族专用插件目录；注释/留空表示使用全局插件
 
-# 接下来你可以复制上面的结构，来让更多家族被审核
+# 如需更多家族，继续复制 [[TOKENS.FAMILIES]] 块并填写 FAMILY_ID、MID 等字段。
 
-#================= 接口配置区，请不要动 ====================
+# ================= 接口配置区，请勿修改 =================
 [JOIN]
 ENABLED = true
 LIST_ENDPOINT = "/family/join/user-list"
@@ -103,10 +109,10 @@ STATE3_REJECTED = "2"
 
 # ==================== JS 插件系统 ====================
 [PLUGINS]
-# 插件搜索目录列表，扫描其中所有 .js 文件并自动加载
+# 插件搜索目录列表：扫描目录下所有 .js 文件并自动加载
 dirs = ["./plugins"]
 
-# 手动配置单个插件（可选，覆盖自动加载的同名插件）
+# 手动配置单个插件（可选，会覆盖自动加载的同名插件）
 # [[PLUGINS.LOAD]]
 # name = "my_plugin"
 # file = "my_plugin.js"
@@ -115,4 +121,4 @@ dirs = ["./plugins"]
 # [PLUGINS.LOAD.config]
 # key = "value"
 
-# ========= 以下是自动配置区(--set-family) =============
+# ========= 以下是自动配置区（--set-family） =========
